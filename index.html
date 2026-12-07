@@ -1,163 +1,206 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تلفاز ضفتين</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b1118">
+<title>my_TV · Maroc · France · Monde</title>
+<meta name="theme-color" content="#0b1116">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="تلفاز ضفتين">
+<meta name="apple-mobile-web-app-title" content="my_TV">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- Icône SVG dynamique "HEL" intégrée directement -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a6fc2'/><text x='50' y='63' font-family='sans-serif' font-weight='900' font-size='36' fill='white' text-anchor='middle'>HEL</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap">
 <style>
-/* Layout: sticky video stage + channel list; two columns from 900px. Dark-first, light theme follows the system. */
-:root{
-  --bg:#0b1118; --surface:#131c26; --surface2:#1c2835; --fg:#e9eff5; --muted:#8ea0b0;
-  --line:#26343f; --accent:#4aa8ff; --accent-fg:#06121d; --live:#ff4d4f; --ok:#4cc38a; --bad:#ff7b6b;
-  --font-body:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;
-  --font-num:'Space Grotesk','Tajawal',system-ui,sans-serif;
-  color-scheme:dark;
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface2: #e9eef3; --fg: #111827; --muted: #6b7280;
+  --line: #e5e7eb; --accent: #0a6fc2; --accent-fg: #ffffff; --live: #ef4444; --ok: #10b981; --bad: #ef4444;
+  --shadow: 0 2px 8px rgba(0,0,0,0.04);
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-brand: 'Space Grotesk', sans-serif;
 }
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){
-    --bg:#f1f4f7; --surface:#ffffff; --surface2:#e6ecf1; --fg:#13202c; --muted:#5a6a78;
-    --line:#d5dde4; --accent:#0a6fc2; --accent-fg:#ffffff; --live:#d92d30; --ok:#18804f; --bad:#c0392b; color-scheme:light;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1116; --surface: #131c24; --surface2: #1c2833; --fg: #f3f4f6; --muted: #9ca3af;
+    --line: #23303d; --accent: #3b9eff; --accent-fg: #051324; --live: #ff4d4f; --ok: #34d399; --bad: #f87171;
+    --shadow: 0 4px 12px rgba(0,0,0,0.25);
+    color-scheme: dark;
   }
 }
-:root[data-theme="light"]{
-  --bg:#f1f4f7; --surface:#ffffff; --surface2:#e6ecf1; --fg:#13202c; --muted:#5a6a78;
-  --line:#d5dde4; --accent:#0a6fc2; --accent-fg:#ffffff; --live:#d92d30; --ok:#18804f; --bad:#c0392b; color-scheme:light;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.5 var(--font-body); padding-bottom: env(safe-area-inset-bottom, 0px); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; transition: all 0.15s ease; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: 1260px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+/* En-tête synthétique */
+header { padding-block: 14px 10px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.hel-badge {
+  width: 40px; height: 40px; border-radius: 11px; background: var(--accent); color: var(--accent-fg);
+  font-family: var(--font-brand); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em;
+  display: grid; place-items: center; box-shadow: 0 3px 10px rgba(10, 111, 194, 0.25); flex-shrink: 0;
 }
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--font-body);padding-bottom:env(safe-area-inset-bottom,0px)}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-left,0px))}
-header{padding-block:14px 4px}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{margin:0;font-size:1.6rem;font-weight:800}
-h1 small{font:500 .8rem var(--font-num);color:var(--muted);margin-inline-start:10px;letter-spacing:.08em;text-transform:uppercase}
-.count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
-.layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-block:10px 40px}
-.stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:6px 10px}
-.screen{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}
-video{width:100%;height:100%;display:block;background:#000}
-.idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9fb0bf;padding:16px;pointer-events:none}
-.bar{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
-.now{display:flex;align-items:center;gap:12px;flex:1 1 200px;min-width:0}
-.logo{flex:none;width:46px;height:46px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--muted)}
-.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
-.info{min-width:0;display:flex;flex-direction:column}
-.info b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.info small,.state{color:var(--muted);font-size:.82rem}
-.info small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.state.live{color:var(--live);font-weight:700}.state.err{color:var(--bad)}
-.ctrl{display:flex;align-items:center;gap:4px}
-.ctrl button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--fg)}
-.ctrl button:hover{background:var(--surface2)}
-.ctrl [aria-pressed="true"]{color:var(--accent)}
-.ctrl [aria-pressed="true"] path{fill:currentColor}
-svg{display:block}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--surface);scrollbar-width:none;max-width:100%}
-.seg button{flex:none;padding:8px 16px;font-weight:500;color:var(--muted);white-space:nowrap}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);font-weight:700}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.tools>*{min-width:0}
-.search{flex:1 1 200px}
-.search input,select{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
-select{flex:1 1 150px;width:auto}
-.note{margin:12px 0 0;color:var(--muted);font-size:.85rem}
-.mine{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:10px}
-.mine p{margin:0;color:var(--muted);font-size:.88rem}
-.mine input,.mine textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-width:0;direction:ltr}
-.mine textarea{min-height:80px;resize:vertical}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:9px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font-weight:500}
-.btn.main{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
-.err-t{color:var(--bad);font-size:.88rem}
-ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
-.ch{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
-.ch.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.ch.dead{opacity:.5}
-.play{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:10px 12px;text-align:start}
-.fav{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
-.fav[aria-pressed="true"]{color:var(--accent)}
-.fav[aria-pressed="true"] path{fill:currentColor}
-.msg{padding:44px 0;text-align:center;color:var(--muted)}
-.more{display:block;margin:18px auto 0}
-@media (min-width:900px){
-  .layout{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-areas:"list stage";align-items:start}
-  .stage{grid-area:stage;top:12px;padding-block:0;background:none}
-  .list{grid-area:list}
+h1 { margin: 0; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 8px; }
+h1 small { font: 500 0.78rem var(--font-body); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.count { color: var(--muted); font-size: 0.85rem; font-weight: 500; background: var(--surface2); padding: 4px 10px; border-radius: 99px; }
+
+/* Grille principale : Liste à gauche, Lecteur vidéo à droite sur grand écran */
+.layout { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); padding-block: 14px 40px; }
+@media (min-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); grid-template-areas: "list stage"; align-items: start; }
+  .stage { grid-area: stage; position: sticky; top: 14px; }
+  .list { grid-area: list; }
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Lecteur Vidéo */
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; box-shadow: var(--shadow); }
+.screen { position: relative; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16/9; }
+video { width: 100%; height: 100%; display: block; background: #000; }
+.idle { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #9ca3af; font-size: 0.9rem; padding: 16px; pointer-events: none; background: radial-gradient(circle at center, #131c24 0%, #090d11 100%); }
+.bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.now { display: flex; align-items: center; gap: 10px; flex: 1 1 180px; min-width: 0; }
+.logo { flex: none; width: 42px; height: 42px; border-radius: 10px; background: var(--surface2); display: grid; place-items: center; overflow: hidden; font-weight: 800; color: var(--muted); font-size: 0.95rem; }
+.logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 2px; }
+.info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.info b { font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.info small, .state { color: var(--muted); font-size: 0.78rem; }
+.info small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.state.live { color: var(--live); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+.state.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--live); }
+.state.err { color: var(--bad); }
+
+.ctrl { display: flex; align-items: center; gap: 4px; }
+.ctrl button { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); }
+.ctrl button:hover { background: var(--surface2); }
+.ctrl [aria-pressed="true"] { color: var(--accent); }
+.ctrl [aria-pressed="true"] path { fill: currentColor; }
+
+/* Navigation & Filtres */
+.seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; background: var(--surface); scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; padding: 8px 14px; font-weight: 500; color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.search { flex: 1 1 180px; min-width: 0; }
+.search input, select { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 0.88rem; }
+select { flex: 1 1 140px; width: auto; cursor: pointer; }
+.btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 500; font-size: 0.88rem; }
+.btn:hover { border-color: var(--muted); }
+.btn.main { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+
+.note { margin: 10px 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+
+/* Boîte M3U personnelle */
+.mine { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: 10px; }
+.mine p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.mine input, .mine textarea { width: 100%; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); font-size: 0.85rem; }
+.mine textarea { min-height: 75px; resize: vertical; font-family: monospace; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.err-t { color: var(--bad); font-size: 0.82rem; }
+
+/* Liste des chaînes */
+ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 9px; }
+.ch { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; box-shadow: var(--shadow); min-width: 0; }
+.ch:hover { transform: translateY(-1px); border-color: var(--muted); }
+.ch.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ch.dead { opacity: 0.45; }
+.play { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 9px 11px; text-align: left; }
+.fav { flex: none; width: 40px; height: 40px; display: grid; place-items: center; color: var(--muted); }
+.fav:hover, .fav[aria-pressed="true"] { color: var(--accent); }
+.fav[aria-pressed="true"] path { fill: currentColor; }
+
+.msg { padding: 44px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+.more { display: block; margin: 18px auto 0; }
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="top">
-    <h1>تلفاز ضفتين <small>Maroc · France · Monde</small></h1>
-    <span class="count" id="count" aria-live="polite"></span>
+
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <div class="hel-badge" aria-hidden="true">HEL</div>
+      <h1>my_TV <small>Maroc · France · Monde</small></h1>
+    </div>
+    <span class="count" id="count" aria-live="polite">Chargement…</span>
   </div>
 </header>
 
 <div class="wrap layout">
-  <section class="stage" aria-label="المشغل">
+  <!-- Lecteur Vidéo -->
+  <section class="stage" aria-label="Lecteur vidéo">
     <div class="screen">
       <video id="v" controls playsinline></video>
-      <div class="idle" id="idle">اختر قناة من القائمة لبدء المشاهدة</div>
+      <div class="idle" id="idle">Sélectionnez une chaîne dans la liste pour démarrer</div>
     </div>
     <div class="bar">
       <div class="now">
-        <div class="logo" id="nlogo">TV</div>
-        <div class="info"><b id="nname" dir="auto">لم يتم اختيار قناة</b><span class="state" id="nstate">—</span></div>
+        <div class="logo" id="nlogo">HEL</div>
+        <div class="info">
+          <b id="nname">Aucune chaîne sélectionnée</b>
+          <span class="state" id="nstate">Prêt</span>
+        </div>
       </div>
       <div class="ctrl">
-        <button type="button" id="prev" aria-label="القناة السابقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12L9.5 12z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
-        <button type="button" id="next" aria-label="القناة التالية"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button>
-        <button type="button" id="nfav" aria-label="إضافة إلى المفضلة" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z"/></svg></button>
-        <button type="button" id="copy" aria-label="نسخ رابط البث" title="نسخ رابط البث (لتشغيله في VLC)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+        <button type="button" id="prev" aria-label="Chaîne précédente" title="Précédente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="Chaîne suivante" title="Suivante">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button type="button" id="nfav" aria-label="Favori" aria-pressed="false" title="Ajouter aux favoris">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z"/></svg>
+        </button>
+        <button type="button" id="copy" aria-label="Copier le flux" title="Copier l'URL du flux (pour VLC)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        </button>
       </div>
     </div>
   </section>
 
+  <!-- Liste et Filtres -->
   <main class="list">
-    <div class="seg" id="tabs" role="group" aria-label="التصنيف">
-      <button type="button" data-tab="all" aria-pressed="true">الكل</button>
-      <button type="button" data-tab="MA" aria-pressed="false">المغرب</button>
-      <button type="button" data-tab="FR" aria-pressed="false">فرنسا</button>
+    <div class="seg" id="tabs" role="group" aria-label="Catégories">
+      <button type="button" data-tab="all" aria-pressed="true">Tout</button>
+      <button type="button" data-tab="MA" aria-pressed="false">Maroc</button>
+      <button type="button" data-tab="FR" aria-pressed="false">France</button>
       <button type="button" data-tab="TNT" aria-pressed="false">TNT</button>
-      <button type="button" data-tab="fav" aria-pressed="false">المفضلة</button>
-      <button type="button" data-tab="mine" aria-pressed="false">قوائمي</button>
+      <button type="button" data-tab="fav" aria-pressed="false">♥ Favoris</button>
+      <button type="button" data-tab="mine" aria-pressed="false">Mes listes</button>
     </div>
+
     <div class="tools">
-      <div class="search"><input id="q" type="search" placeholder="ابحث عن قناة…" aria-label="بحث" autocomplete="off"></div>
-      <select id="country" aria-label="البلد"><option value="">كل البلدان</option></select>
-      <select id="cat" aria-label="النوع"><option value="">كل الأنواع</option></select>
-      <button type="button" class="btn" id="refresh" title="إعادة تحميل الدليل">تحديث</button>
+      <div class="search"><input id="q" type="search" placeholder="Rechercher une chaîne…" aria-label="Recherche" autocomplete="off"></div>
+      <select id="country" aria-label="Pays"><option value="">Tous les pays</option></select>
+      <select id="cat" aria-label="Thématique"><option value="">Tous les genres</option></select>
+      <button type="button" class="btn" id="refresh" title="Actualiser le guide">↻</button>
     </div>
-    <p class="note">يعتمد التطبيق على دليل iptv-org للقنوات المفتوحة. لا يضم قنوات الاشتراك مثل beIN Sports وCanal+ لأنها لا تُبث مجانًا بشكل قانوني؛ إن كان لديك اشتراك وقائمة تشغيل من مزوّدك فأضفها من تبويب «قوائمي».</p>
+
+    <p class="note">Basé sur l'annuaire ouvert <em>iptv-org</em> (chaînes gratuites et légales uniquement). Ajoutez vos propres playlists M3U dans l'onglet « Mes listes ».</p>
 
     <div class="mine" id="mineBox" hidden>
-      <p>أضف قائمة M3U التي يوفرها لك مزوّد خدمتك (رابطًا أو نصًا). تبقى محفوظة في متصفحك فقط. إن رفض الرابط الاتصال من المتصفح فالصق محتوى القائمة بدلًا منه.</p>
-      <input id="m3uUrl" type="url" placeholder="https://example.com/playlist.m3u" aria-label="رابط القائمة">
-      <textarea id="m3uTxt" placeholder="#EXTM3U ..." aria-label="محتوى القائمة"></textarea>
-      <div class="row"><button type="button" class="btn main" id="m3uAdd">إضافة القائمة</button><button type="button" class="btn" id="m3uDel">حذف قائمتي</button></div>
+      <p>Importez une liste M3U personnelle (via URL ou texte brut). Stockée uniquement dans votre navigateur.</p>
+      <input id="m3uUrl" type="url" placeholder="https://exemple.com/playlist.m3u" aria-label="URL M3U">
+      <textarea id="m3uTxt" placeholder="#EXTM3U ..." aria-label="Contenu M3U"></textarea>
+      <div class="row">
+        <button type="button" class="btn main" id="m3uAdd">Importer la liste</button>
+        <button type="button" class="btn" id="m3uDel">Supprimer</button>
+      </div>
       <span class="err-t" id="mineErr" role="alert"></span>
     </div>
 
     <ul id="list"></ul>
-    <div class="msg" id="msg">جارٍ تحميل دليل القنوات…</div>
-    <button type="button" class="btn more" id="more" hidden>عرض المزيد</button>
+    <div class="msg" id="msg">Chargement du guide TV…</div>
+    <button type="button" class="btn more" id="more" hidden>Afficher plus</button>
   </main>
 </div>
 
@@ -165,252 +208,294 @@ ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:
 <script>
 (function(){
 'use strict';
-var $=function(s){return document.querySelector(s)};
-var video=$('#v');
-var BASE='https://iptv-org.github.io/api/';
-var PREMIUM=/bein|canal\s?\+|canal plus|\bosn\b|sky sports|dazn/i;   /* قنوات اشتراك: لا تُدرج */
-var CAT_AR={news:'أخبار',sports:'رياضة',movies:'أفلام',kids:'أطفال',music:'موسيقى',entertainment:'ترفيه',general:'عامة',documentary:'وثائقيات',series:'مسلسلات',religious:'ديني',culture:'ثقافة',education:'تعليم',weather:'طقس',lifestyle:'نمط حياة',comedy:'كوميديا',animation:'رسوم متحركة',family:'عائلة',business:'أعمال',science:'علوم',travel:'سفر',cooking:'طبخ',outdoor:'طبيعة',classic:'كلاسيكيات',legislative:'برلمان',auto:'سيارات',relax:'استرخاء',shop:'تسوق',interactive:'تفاعلي',public:'عمومية'};
-var TNT=['tf1','france 2','france 4','france 5','m6','arte','c8','w9','tmc','tfx','nrj 12','lcp','lcp an','public senat','france info','franceinfo','bfm tv','bfmtv','cnews','cstar','gulli','tf1 series films','l equipe','6ter','rmc story','rmc decouverte','cherie 25','lci','france 24','tv5 monde'];
-var PAGE=120, CACHE_MS=12*3600*1000, DEAD_MS=3*24*3600*1000;
-var onlyHttps=location.protocol==='https:';
-var S={all:[],mine:[],tab:'all',country:'',cat:'',q:'',shown:PAGE,cur:null,si:0,list:[],hls:null,timer:null};
-var regionNames=null; try{regionNames=new Intl.DisplayNames(['ar'],{type:'region'})}catch(e){}
+const $ = s => document.querySelector(s);
+const video = $('#v');
+const BASE = 'https://iptv-org.github.io/api/';
+const PREMIUM = /bein|canal\s?\+|canal plus|\bosn\b|sky sports|dazn/i;
+const CAT_FR = {
+  news:'Actualités', sports:'Sport', movies:'Cinéma', kids:'Jeunesse', music:'Musique',
+  entertainment:'Divertissement', general:'Généraliste', documentary:'Documentaires',
+  series:'Séries', religious:'Religion', culture:'Culture', education:'Éducation',
+  weather:'Météo', lifestyle:'Art de vivre', comedy:'Comédie', animation:'Animation',
+  family:'Famille', business:'Économie', science:'Sciences', travel:'Voyage',
+  cooking:'Cuisine', outdoor:'Nature', classic:'Classiques', legislative:'Parlement',
+  auto:'Auto-Moto', relax:'Détente', shop:'Télé-achat', interactive:'Interactif', public:'Service public'
+};
+const TNT = ['tf1','france 2','france 4','france 5','m6','arte','c8','w9','tmc','tfx','nrj 12','lcp','lcp an','public senat','france info','franceinfo','bfm tv','bfmtv','cnews','cstar','gulli','tf1 series films','l equipe','6ter','rmc story','rmc decouverte','cherie 25','lci','france 24','tv5 monde'];
+const PAGE = 120, CACHE_MS = 12*3600*1000, DEAD_MS = 3*24*3600*1000;
+const onlyHttps = location.protocol === 'https:';
+let S = {all:[], mine:[], tab:'all', country:'', cat:'', q:'', shown:PAGE, cur:null, si:0, list:[], hls:null, timer:null};
+let regionNames = null; try { regionNames = new Intl.DisplayNames(['fr'], {type:'region'}); } catch(e) {}
 
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var favs=new Set(JSON.parse(ls('tv_favs')||'[]'));
-var dead=JSON.parse(ls('tv_dead')||'{}');
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function norm(s){return String(s).normalize('NFD').replace(/[̀-ًͯ-ٟ]/g,'').toLowerCase()}
-function flag(cc){return /^[A-Z]{2}$/.test(cc)?String.fromCodePoint.apply(null,cc.split('').map(function(c){return 127397+c.charCodeAt(0)})):'📺'}
-function cname(cc){try{return regionNames?regionNames.of(cc)||cc:cc}catch(e){return cc}}
-function isDead(id){return dead[id]&&Date.now()-dead[id]<DEAD_MS}
+const ls = (k,v) => { try { return v===undefined ? localStorage.getItem(k) : localStorage.setItem(k,v); } catch(e) { return null; } };
+const favs = new Set(JSON.parse(ls('mtv_favs') || '[]'));
+const dead = JSON.parse(ls('mtv_dead') || '{}');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const flag = cc => /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...cc.split('').map(c => 127397 + c.charCodeAt(0))) : '📺';
+const cname = cc => { try { return regionNames ? regionNames.of(cc) || cc : cc; } catch(e) { return cc; } };
+const isDead = id => dead[id] && Date.now() - dead[id] < DEAD_MS;
 
-/* ---------- تحميل الدليل ---------- */
-async function getJSON(name,ms){
-  var ctl=new AbortController(), t=setTimeout(function(){ctl.abort()},ms||90000);
-  try{var r=await fetch(BASE+name,{signal:ctl.signal}); if(!r.ok)throw new Error('HTTP '+r.status); return await r.json()}
-  finally{clearTimeout(t)}
+/* ---------- Chargement de l'annuaire ---------- */
+async function getJSON(name, ms = 90000){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(BASE + name, {signal: ctl.signal});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
 }
-function qrank(q){return parseInt(q,10)||0}
+
+const qrank = q => parseInt(q, 10) || 0;
+
 async function loadAll(force){
-  var msg=$('#msg'); msg.hidden=false; msg.textContent='جارٍ تحميل دليل القنوات… قد يستغرق ذلك لحظات';
+  const msg = $('#msg'); msg.hidden = false; msg.textContent = 'Chargement du guide TV en cours…';
   if(!force){
-    try{
-      var c=JSON.parse(ls('tv_cache')||'null');
-      if(c&&Date.now()-c.t<CACHE_MS&&c.d&&c.d.length){S.all=prep(c.d);start();return}
-    }catch(e){}
+    try {
+      const c = JSON.parse(ls('mtv_cache') || 'null');
+      if(c && Date.now() - c.t < CACHE_MS && c.d && c.d.length){ S.all = prep(c.d); start(); return; }
+    } catch(e) {}
   }
-  try{
-    var r=await Promise.all([getJSON('channels.json'),getJSON('streams.json'),getJSON('logos.json'),getJSON('blocklist.json',30000).catch(function(){return[]})]);
-    var blocked={}; r[3].forEach(function(b){if(b&&b.channel)blocked[b.channel]=1});
-    var logo={}; r[2].forEach(function(l){
-      if(!l.channel||!l.url) return; var cur=logo[l.channel];
-      if(!cur||(l.in_use&&!cur.in_use)) logo[l.channel]=l;
+  try {
+    const [channels, streams, logos, blocklist] = await Promise.all([
+      getJSON('channels.json'), getJSON('streams.json'), getJSON('logos.json'),
+      getJSON('blocklist.json', 30000).catch(() => [])
+    ]);
+    const blocked = {}; blocklist.forEach(b => { if(b && b.channel) blocked[b.channel] = 1; });
+    const logo = {}; logos.forEach(l => {
+      if(!l.channel || !l.url) return;
+      const cur = logo[l.channel];
+      if(!cur || (l.in_use && !cur.in_use)) logo[l.channel] = l;
     });
-    var by={}; r[1].forEach(function(s){
-      if(!s.channel||!s.url||s.referrer||s.user_agent) return;
-      if(!/^https?:/i.test(s.url)||/\.mpd(\?|$)/i.test(s.url)||PREMIUM.test(s.title||'')) return;
-      (by[s.channel]=by[s.channel]||[]).push({u:s.url,q:s.quality||'',g:(s.labels||[]).indexOf('Geo-blocked')>=0?1:0});
+    const by = {}; streams.forEach(s => {
+      if(!s.channel || !s.url || s.referrer || s.user_agent) return;
+      if(!/^https?:/i.test(s.url) || /\.mpd(\?|$)/i.test(s.url) || PREMIUM.test(s.title||'')) return;
+      (by[s.channel] = by[s.channel] || []).push({u:s.url, q:s.quality||'', g:(s.labels||[]).includes('Geo-blocked') ? 1 : 0});
     });
-    var out=[];
-    r[0].forEach(function(c){
-      var ss=by[c.id]; if(!ss||c.is_nsfw||c.closed||blocked[c.id]) return;
+    const out = [];
+    channels.forEach(c => {
+      const ss = by[c.id]; if(!ss || c.is_nsfw || c.closed || blocked[c.id]) return;
       if(PREMIUM.test(c.name+' '+(c.network||'')+' '+(c.alt_names||[]).join(' '))) return;
-      ss.sort(function(a,b){return a.g-b.g||qrank(b.q)-qrank(a.q)});
-      out.push({id:c.id,n:c.name,cc:c.country||'',cat:(c.categories||[]).filter(function(x){return x!=='undefined'}),
-        f:logo[c.id]?logo[c.id].url:'',s:ss.slice(0,3)});
+      ss.sort((a,b) => a.g - b.g || qrank(b.q) - qrank(a.q));
+      out.push({
+        id:c.id, n:c.name, cc:c.country||'',
+        cat:(c.categories||[]).filter(x => x !== 'undefined'),
+        f:logo[c.id] ? logo[c.id].url : '', s:ss.slice(0,3)
+      });
     });
-    ls('tv_cache',JSON.stringify({t:Date.now(),d:out}));
-    S.all=prep(out); start();
-  }catch(e){
-    msg.hidden=false; msg.textContent='تعذّر تحميل دليل القنوات. تأكد من اتصال الإنترنت ثم اضغط «تحديث».';
+    ls('mtv_cache', JSON.stringify({t:Date.now(), d:out}));
+    S.all = prep(out); start();
+  } catch(e) {
+    msg.hidden = false; msg.textContent = 'Impossible de charger le guide TV. Vérifiez votre connexion et cliquez sur ↻.';
   }
 }
+
 function prep(a){
-  var pri={MA:0,FR:1};
-  var list=a.map(function(c){
-    var s=onlyHttps?c.s.filter(function(x){return /^https:/i.test(x.u)}):c.s;
-    return {id:c.id,n:c.n,cc:c.cc,cat:c.cat,f:c.f,s:s,k:norm(c.n)}
-  }).filter(function(c){return c.s.length});
-  list.sort(function(a,b){var pa=pri[a.cc]!=null?pri[a.cc]:2,pb=pri[b.cc]!=null?pri[b.cc]:2;return pa-pb||a.n.localeCompare(b.n)});
+  const pri = {MA:0, FR:1};
+  const list = a.map(c => {
+    const s = onlyHttps ? c.s.filter(x => /^https:/i.test(x.u)) : c.s;
+    return {...c, s, k:norm(c.n)};
+  }).filter(c => c.s.length);
+  list.sort((a,b) => (pri[a.cc] ?? 2) - (pri[b.cc] ?? 2) || a.n.localeCompare(b.n));
   return list;
 }
-function tntName(n){return norm(n).replace(/\b(hd|sd|fhd|uhd|4k)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
-var TNTSET={}; TNT.forEach(function(x){TNTSET[x]=1});
-function isTnt(c){if(c.cc!=='FR')return false;var n=tntName(c.n);return !!TNTSET[n]||/^france 3\b/.test(n)}
 
-/* ---------- القائمة ---------- */
+const tntName = n => norm(n).replace(/\b(hd|sd|fhd|uhd|4k)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const TNTSET = new Set(TNT);
+const isTnt = c => c.cc === 'FR' && (TNTSET.has(tntName(c.n)) || /^france 3\b/.test(tntName(c.n)));
+
+/* ---------- Affichage & Filtres ---------- */
 function pool(){
-  if(S.tab==='mine') return S.mine;
-  if(S.tab==='fav') return S.all.concat(S.mine).filter(function(c){return favs.has(c.id)});
+  if(S.tab === 'mine') return S.mine;
+  if(S.tab === 'fav') return S.all.concat(S.mine).filter(c => favs.has(c.id));
   return S.all;
 }
+
 function filtered(){
-  var q=norm(S.q.trim());
-  return pool().filter(function(c){
-    if(S.tab==='MA'&&c.cc!=='MA') return false;
-    if(S.tab==='FR'&&c.cc!=='FR') return false;
-    if(S.tab==='TNT'&&!isTnt(c)) return false;
-    if(S.tab==='all'&&S.country&&c.cc!==S.country) return false;
-    if(S.cat&&c.cat.indexOf(S.cat)<0) return false;
-    if(q&&c.k.indexOf(q)<0) return false;
+  const q = norm(S.q.trim());
+  return pool().filter(c => {
+    if(S.tab === 'MA' && c.cc !== 'MA') return false;
+    if(S.tab === 'FR' && c.cc !== 'FR') return false;
+    if(S.tab === 'TNT' && !isTnt(c)) return false;
+    if(S.tab === 'all' && S.country && c.cc !== S.country) return false;
+    if(S.cat && !c.cat.includes(S.cat)) return false;
+    if(q && !c.k.includes(q)) return false;
     return true;
   });
 }
+
 function buildFilters(){
-  var cc={},cat={};
-  S.all.forEach(function(c){cc[c.cc]=(cc[c.cc]||0)+1;c.cat.forEach(function(x){cat[x]=(cat[x]||0)+1})});
-  var codes=Object.keys(cc).filter(Boolean).sort(function(a,b){return cname(a).localeCompare(cname(b),'ar')});
-  $('#country').innerHTML='<option value="">كل البلدان</option>'+codes.map(function(k){return '<option value="'+k+'">'+flag(k)+' '+esc(cname(k))+' ('+cc[k]+')</option>'}).join('');
-  var cats=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]});
-  $('#cat').innerHTML='<option value="">كل الأنواع</option>'+cats.map(function(k){return '<option value="'+esc(k)+'">'+esc(CAT_AR[k]||k)+'</option>'}).join('');
+  const cc = {}, cat = {};
+  S.all.forEach(c => { cc[c.cc] = (cc[c.cc]||0)+1; c.cat.forEach(x => cat[x] = (cat[x]||0)+1); });
+  const codes = Object.keys(cc).filter(Boolean).sort((a,b) => cname(a).localeCompare(cname(b), 'fr'));
+  $('#country').innerHTML = '<option value="">Tous les pays</option>' + codes.map(k => `<option value="${k}">${flag(k)} ${esc(cname(k))} (${cc[k]})</option>`).join('');
+  const cats = Object.keys(cat).sort((a,b) => cat[b] - cat[a]);
+  $('#cat').innerHTML = '<option value="">Tous les genres</option>' + cats.map(k => `<option value="${esc(k)}">${esc(CAT_FR[k]||k)}</option>`).join('');
 }
+
 function logoHtml(c){
-  var l=esc((c.n.trim()[0]||'TV').toUpperCase());
-  if(c.f&&/^https?:/i.test(c.f)&&!(onlyHttps&&/^http:/i.test(c.f))) return '<img src="'+esc(c.f)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="'+l+'">';
+  const l = esc((c.n.trim()[0] || 'TV').toUpperCase());
+  if(c.f && /^https?:/i.test(c.f) && !(onlyHttps && /^http:/i.test(c.f)))
+    return `<img src="${esc(c.f)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${l}">`;
   return l;
 }
+
 function render(){
-  S.list=filtered();
-  var part=S.list.slice(0,S.shown);
-  $('#list').innerHTML=part.map(function(c){
-    var meta=[c.cc==='XX'?(c.g||'قائمتي'):flag(c.cc)+' '+cname(c.cc)].concat(c.cat.slice(0,2).map(function(x){return CAT_AR[x]||x}));
-    var q=c.s[0].q; if(q) meta.push(q);
-    return '<li class="ch'+(S.cur&&S.cur.id===c.id?' on':'')+(isDead(c.id)?' dead':'')+'" data-id="'+esc(c.id)+'">'+
-      '<button type="button" class="play" data-play="'+esc(c.id)+'"><span class="logo">'+logoHtml(c)+'</span>'+
-      '<span class="info"><b dir="auto">'+esc(c.n)+'</b><small>'+esc(meta.join(' · '))+'</small></span></button>'+
-      '<button type="button" class="fav" data-fav="'+esc(c.id)+'" aria-pressed="'+favs.has(c.id)+'" aria-label="المفضلة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z"/></svg></button></li>';
+  S.list = filtered();
+  const part = S.list.slice(0, S.shown);
+  $('#list').innerHTML = part.map(c => {
+    const meta = [c.cc === 'XX' ? (c.g || 'Ma liste') : `${flag(c.cc)} ${cname(c.cc)}`, ...c.cat.slice(0,2).map(x => CAT_FR[x]||x)];
+    if(c.s[0].q) meta.push(c.s[0].q);
+    return `<li class="ch${S.cur&&S.cur.id===c.id?' on':''}${isDead(c.id)?' dead':''}" data-id="${esc(c.id)}">
+      <button type="button" class="play" data-play="${esc(c.id)}">
+        <span class="logo">${logoHtml(c)}</span>
+        <span class="info"><b>${esc(c.n)}</b><small>${esc(meta.join(' · '))}</small></span>
+      </button>
+      <button type="button" class="fav" data-fav="${esc(c.id)}" aria-pressed="${favs.has(c.id)}" aria-label="Favori">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z"/></svg>
+      </button>
+    </li>`;
   }).join('');
-  $('#count').textContent=S.list.length+' قناة';
-  var msg=$('#msg'); msg.hidden=S.list.length>0;
-  if(!S.list.length) msg.textContent=S.tab==='fav'?'لا توجد قنوات مفضلة بعد. اضغط على القلب بجانب أي قناة.':S.tab==='mine'?'لم تُضف أي قائمة بعد.':'لا توجد نتائج مطابقة.';
-  $('#more').hidden=S.list.length<=S.shown;
-  $('#mineBox').hidden=S.tab!=='mine';
-}
-function start(){
-  buildFilters(); $('#msg').hidden=true; render();
-  var last=ls('tv_last');
-  if(last&&!S.cur){var c=S.all.concat(S.mine).filter(function(x){return x.id===last})[0]; if(c) select(c,false)}
+  $('#count').textContent = `${S.list.length} chaîne${S.list.length>1?'s':''}`;
+  const msg = $('#msg'); msg.hidden = S.list.length > 0;
+  if(!S.list.length) msg.textContent = S.tab === 'fav' ? 'Aucun favori. Cliquez sur le cœur d’une chaîne.' : S.tab === 'mine' ? 'Aucune liste importée.' : 'Aucune chaîne trouvée.';
+  $('#more').hidden = S.list.length <= S.shown;
+  $('#mineBox').hidden = S.tab !== 'mine';
 }
 
-/* ---------- المشغل ---------- */
-function setState(t,cls){var e=$('#nstate');e.textContent=t;e.className='state'+(cls?' '+cls:'')}
-function killHls(){if(S.hls){S.hls.destroy();S.hls=null} clearTimeout(S.timer)}
-function select(c,auto){
-  S.cur=c; ls('tv_last',c.id);
-  $('#nname').textContent=c.n; $('#nlogo').innerHTML=logoHtml(c);
-  $('#nfav').setAttribute('aria-pressed',favs.has(c.id));
-  document.title=c.n+' · تلفاز ضفتين';
-  $('#idle').hidden=true;
-  document.querySelectorAll('.ch').forEach(function(li){li.classList.toggle('on',li.dataset.id===c.id)});
-  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:c.n,artist:'تلفاز ضفتين'})}catch(e){}}
-  if(auto) playStream(0); else setState('جاهزة للمشاهدة');
+function start(){
+  buildFilters(); $('#msg').hidden = true; render();
+  const last = ls('mtv_last');
+  if(last && !S.cur){ const c = S.all.concat(S.mine).find(x => x.id === last); if(c) select(c, false); }
 }
+
+/* ---------- Lecteur Vidéo ---------- */
+const setState = (t, cls) => { const e = $('#nstate'); e.textContent = t; e.className = 'state' + (cls ? ' '+cls : ''); };
+const killHls = () => { if(S.hls){ S.hls.destroy(); S.hls = null; } clearTimeout(S.timer); };
+
+function select(c, auto){
+  S.cur = c; ls('mtv_last', c.id);
+  $('#nname').textContent = c.n; $('#nlogo').innerHTML = logoHtml(c);
+  $('#nfav').setAttribute('aria-pressed', favs.has(c.id));
+  document.title = `${c.n} · my_TV`;
+  $('#idle').hidden = true;
+  document.querySelectorAll('.ch').forEach(li => li.classList.toggle('on', li.dataset.id === c.id));
+  if('mediaSession' in navigator){ try { navigator.mediaSession.metadata = new MediaMetadata({title:c.n, artist:'my_TV'}); } catch(e) {} }
+  if(auto) playStream(0); else setState('Prêt à regarder');
+}
+
 function playStream(i){
-  var c=S.cur; if(!c) return; S.si=i; killHls();
-  var u=c.s[i].u; setState('جارٍ الاتصال…');
-  var isM3u8=/\.m3u8?(\?|$)/i.test(u)||!/\.(mp4|webm|ogv)(\?|$)/i.test(u);
-  S.timer=setTimeout(fail,25000);
-  if(isM3u8&&video.canPlayType('application/vnd.apple.mpegurl')){video.src=u}
-  else if(isM3u8&&window.Hls&&Hls.isSupported()){
-    S.hls=new Hls({maxBufferLength:30});
+  const c = S.cur; if(!c) return; S.si = i; killHls();
+  const u = c.s[i].u; setState('Connexion au flux…');
+  const isM3u8 = /\.m3u8?(\?|$)/i.test(u) || !/\.(mp4|webm|ogv)(\?|$)/i.test(u);
+  S.timer = setTimeout(fail, 25000);
+  if(isM3u8 && video.canPlayType('application/vnd.apple.mpegurl')){ video.src = u; }
+  else if(isM3u8 && window.Hls && Hls.isSupported()){
+    S.hls = new Hls({maxBufferLength:30});
     S.hls.loadSource(u); S.hls.attachMedia(video);
-    S.hls.on(Hls.Events.ERROR,function(_,d){if(d.fatal)fail()});
-  }else{video.src=u}
-  var p=video.play(); if(p&&p.catch) p.catch(function(e){if(e&&e.name!=='AbortError'&&e.name!=='NotAllowedError')fail()});
+    S.hls.on(Hls.Events.ERROR, (_,d) => { if(d.fatal) fail(); });
+  } else { video.src = u; }
+  const p = video.play(); if(p && p.catch) p.catch(e => { if(e && e.name !== 'AbortError' && e.name !== 'NotAllowedError') fail(); });
 }
+
 function fail(){
-  var c=S.cur; if(!c) return; clearTimeout(S.timer);
-  if(S.si+1<c.s.length){playStream(S.si+1);return}
-  dead[c.id]=Date.now(); ls('tv_dead',JSON.stringify(dead));
-  var li=document.querySelector('.ch[data-id="'+(window.CSS&&CSS.escape?CSS.escape(c.id):c.id)+'"]'); if(li) li.classList.add('dead');
-  setState('تعذّر تشغيل هذه القناة (قد تكون محجوبة جغرافيًا أو غير متاحة للمتصفح). جرّب قناة أخرى.','err');
+  const c = S.cur; if(!c) return; clearTimeout(S.timer);
+  if(S.si + 1 < c.s.length){ playStream(S.si + 1); return; }
+  dead[c.id] = Date.now(); ls('mtv_dead', JSON.stringify(dead));
+  const li = document.querySelector(`.ch[data-id="${CSS.escape(c.id)}"]`); if(li) li.classList.add('dead');
+  setState('Flux indisponible ou géo-bloqué. Essayez une autre chaîne.', 'err');
 }
-video.addEventListener('playing',function(){clearTimeout(S.timer);setState('بث مباشر','live');if(S.cur&&dead[S.cur.id]){delete dead[S.cur.id];ls('tv_dead',JSON.stringify(dead))}});
-video.addEventListener('waiting',function(){setState('جارٍ التخزين المؤقت…')});
-video.addEventListener('error',function(){if(video.getAttribute('src'))fail()});
+
+video.addEventListener('playing', () => { clearTimeout(S.timer); setState('En direct', 'live'); if(S.cur && dead[S.cur.id]){ delete dead[S.cur.id]; ls('mtv_dead', JSON.stringify(dead)); } });
+video.addEventListener('waiting', () => setState('Mise en mémoire tampon…'));
+video.addEventListener('error', () => { if(video.getAttribute('src')) fail(); });
+
 function step(d){
   if(!S.list.length) return;
-  var i=S.cur?S.list.findIndex(function(x){return x.id===S.cur.id}):-1;
-  var n=i<0?(d>0?0:S.list.length-1):(i+d+S.list.length)%S.list.length;
-  if(n>=S.shown){S.shown=n+PAGE;render()}
-  select(S.list[n],true);
-  var li=document.querySelector('.ch[data-id="'+(window.CSS&&CSS.escape?CSS.escape(S.list[n].id):S.list[n].id)+'"]');
-  if(li) li.scrollIntoView({block:'nearest'});
+  const i = S.cur ? S.list.findIndex(x => x.id === S.cur.id) : -1;
+  const n = i < 0 ? (d > 0 ? 0 : S.list.length - 1) : (i + d + S.list.length) % S.list.length;
+  if(n >= S.shown){ S.shown = n + PAGE; render(); }
+  select(S.list[n], true);
+  const li = document.querySelector(`.ch[data-id="${CSS.escape(S.list[n].id)}"]`);
+  if(li) li.scrollIntoView({block:'nearest', behavior:'smooth'});
 }
-$('#prev').addEventListener('click',function(){step(-1)});
-$('#next').addEventListener('click',function(){step(1)});
-$('#nfav').addEventListener('click',function(){if(S.cur)toggleFav(S.cur.id)});
-$('#copy').addEventListener('click',function(){
-  if(!S.cur) return; var u=S.cur.s[S.si].u;
-  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u):Promise.reject()).then(
-    function(){setState('تم نسخ رابط البث')},function(){setState(u)});
-});
-if('mediaSession' in navigator){try{
-  navigator.mediaSession.setActionHandler('previoustrack',function(){step(-1)});
-  navigator.mediaSession.setActionHandler('nexttrack',function(){step(1)});
-}catch(e){}}
 
-/* ---------- المفضلة والتفاعلات ---------- */
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+$('#nfav').addEventListener('click', () => { if(S.cur) toggleFav(S.cur.id); });
+$('#copy').addEventListener('click', () => {
+  if(!S.cur) return; const u = S.cur.s[S.si].u;
+  (navigator.clipboard?.writeText(u) || Promise.reject()).then(() => setState('Lien copié !'), () => setState(u));
+});
+
+/* ---------- Événements & Listes M3U ---------- */
 function toggleFav(id){
-  if(favs.has(id))favs.delete(id); else favs.add(id);
-  ls('tv_favs',JSON.stringify(Array.from(favs)));
-  if(S.tab==='fav') render(); else document.querySelectorAll('[data-fav]').forEach(function(b){if(b.dataset.fav===id)b.setAttribute('aria-pressed',favs.has(id))});
-  if(S.cur&&S.cur.id===id) $('#nfav').setAttribute('aria-pressed',favs.has(id));
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  ls('mtv_favs', JSON.stringify([...favs]));
+  if(S.tab === 'fav') render();
+  else document.querySelectorAll('[data-fav]').forEach(b => { if(b.dataset.fav === id) b.setAttribute('aria-pressed', favs.has(id)); });
+  if(S.cur && S.cur.id === id) $('#nfav').setAttribute('aria-pressed', favs.has(id));
 }
-$('#list').addEventListener('click',function(e){
-  var f=e.target.closest('[data-fav]'); if(f){toggleFav(f.dataset.fav);return}
-  var p=e.target.closest('[data-play]'); if(!p) return;
-  var c=S.list.filter(function(x){return x.id===p.dataset.play})[0]; if(!c) return;
-  select(c,true); window.scrollTo({top:0,behavior:'smooth'});
-});
-$('#list').addEventListener('error',function(e){
-  var t=e.target; if(t.tagName==='IMG'){t.replaceWith(document.createTextNode(t.dataset.l||'TV'))}
-},true);
-$('#tabs').addEventListener('click',function(e){
-  var b=e.target.closest('button'); if(!b) return;
-  S.tab=b.dataset.tab; S.shown=PAGE;
-  document.querySelectorAll('#tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-  $('#country').disabled=S.tab!=='all'; render();
-});
-$('#country').addEventListener('change',function(e){S.country=e.target.value;S.shown=PAGE;render()});
-$('#cat').addEventListener('change',function(e){S.cat=e.target.value;S.shown=PAGE;render()});
-var qt; $('#q').addEventListener('input',function(e){clearTimeout(qt);qt=setTimeout(function(){S.q=e.target.value;S.shown=PAGE;render()},150)});
-$('#more').addEventListener('click',function(){S.shown+=PAGE;render()});
-$('#refresh').addEventListener('click',function(){loadAll(true)});
 
-/* ---------- قوائم M3U الخاصة ---------- */
+$('#list').addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]'); if(f){ toggleFav(f.dataset.fav); return; }
+  const p = e.target.closest('[data-play]'); if(!p) return;
+  const c = S.list.find(x => x.id === p.dataset.play); if(!c) return;
+  select(c, true); if(window.innerWidth < 920) window.scrollTo({top:0, behavior:'smooth'});
+});
+
+$('#list').addEventListener('error', e => {
+  if(e.target.tagName === 'IMG') e.target.replaceWith(document.createTextNode(e.target.dataset.l || 'TV'));
+}, true);
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  S.tab = b.dataset.tab; S.shown = PAGE;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#country').disabled = S.tab !== 'all'; render();
+});
+
+$('#country').addEventListener('change', e => { S.country = e.target.value; S.shown = PAGE; render(); });
+$('#cat').addEventListener('change', e => { S.cat = e.target.value; S.shown = PAGE; render(); });
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.shown = PAGE; render(); }, 150); });
+$('#more').addEventListener('click', () => { S.shown += PAGE; render(); });
+$('#refresh').addEventListener('click', () => loadAll(true));
+
 function parseM3U(t){
-  var out=[],cur=null;
-  t.split(/\r?\n/).forEach(function(l){
-    l=l.trim();
-    if(l.indexOf('#EXTINF')===0){
-      cur={n:l.split(',').slice(1).join(',').trim()||'قناة',
-           f:(l.match(/tvg-logo="([^"]*)"/)||[])[1]||'',g:(l.match(/group-title="([^"]*)"/)||[])[1]||''};
-    }else if(l&&l[0]!=='#'&&cur){
-      if(/^https?:/i.test(l)&&!(onlyHttps&&/^http:/i.test(l))) out.push({id:'c'+out.length,n:cur.n,cc:'XX',cat:[],g:cur.g,f:cur.f,s:[{u:l,q:'',g:0}],k:norm(cur.n)});
-      cur=null;
+  const out = []; let cur = null;
+  t.split(/\r?\n/).forEach(l => {
+    l = l.trim();
+    if(l.startsWith('#EXTINF')){
+      cur = {
+        n: l.split(',').slice(1).join(',').trim() || 'Chaîne',
+        f: (l.match(/tvg-logo="([^"]*)"/) || [])[1] || '',
+        g: (l.match(/group-title="([^"]*)"/) || [])[1] || ''
+      };
+    } else if(l && l[0] !== '#' && cur){
+      if(/^https?:/i.test(l) && !(onlyHttps && /^http:/i.test(l)))
+        out.push({id:'c'+out.length, n:cur.n, cc:'XX', cat:[], g:cur.g, f:cur.f, s:[{u:l, q:'', g:0}], k:norm(cur.n)});
+      cur = null;
     }
   });
   return out;
 }
-$('#m3uAdd').addEventListener('click',async function(){
-  var err=$('#mineErr'); err.textContent='';
-  var url=$('#m3uUrl').value.trim(), txt=$('#m3uTxt').value;
-  try{
-    if(url){var r=await fetch(url); if(!r.ok)throw new Error('http'); txt=await r.text()}
-    var list=parseM3U(txt); if(!list.length)throw new Error('empty');
-    S.mine=list; ls('tv_mine',JSON.stringify(list)); render();
-  }catch(e){err.textContent='تعذّرت قراءة القائمة. تأكد أن الرابط يسمح بالاتصال من المتصفح، أو الصق محتوى القائمة (ملف M3U) في الحقل الثاني.'}
-});
-$('#m3uDel').addEventListener('click',function(){S.mine=[];ls('tv_mine','[]');$('#m3uUrl').value='';$('#m3uTxt').value='';render()});
-try{S.mine=JSON.parse(ls('tv_mine')||'[]')}catch(e){S.mine=[]}
 
-$('#country').disabled=false;
+$('#m3uAdd').addEventListener('click', async () => {
+  const err = $('#mineErr'); err.textContent = '';
+  const url = $('#m3uUrl').value.trim(); let txt = $('#m3uTxt').value;
+  try {
+    if(url){ const r = await fetch(url); if(!r.ok) throw new Error('http'); txt = await r.text(); }
+    const list = parseM3U(txt); if(!list.length) throw new Error('empty');
+    S.mine = list; ls('mtv_mine', JSON.stringify(list)); render();
+  } catch(e) {
+    err.textContent = 'Impossible de lire la liste. Vérifiez le lien (CORS) ou collez directement le contenu M3U.';
+  }
+});
+
+$('#m3uDel').addEventListener('click', () => { S.mine = []; ls('mtv_mine', '[]'); $('#m3uUrl').value = ''; $('#m3uTxt').value = ''; render(); });
+try { S.mine = JSON.parse(ls('mtv_mine') || '[]'); } catch(e) { S.mine = []; }
+
 loadAll(false);
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-}
 })();
 </script>
 </body>
